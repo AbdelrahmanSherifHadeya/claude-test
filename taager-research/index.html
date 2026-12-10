@@ -12,7 +12,7 @@
 /* VOICE work: a research report and plan, read like a datasheet, decision first
    IDEA an engineering datasheet for one product (Taager), tested for one user: a seller living in Istanbul
    PICTURE six market cards, each passing or failing four gates, verdict marked on each; later a live break-even calculator
-   COLOUR white ground, black ink, cobalt #1240e0 strip and marks, pale #eef2ff zones, red only for blocks; night #0a0d18
+   COLOUR white ground, black ink, cobalt #1240e0 strip and marks, pale #eef2ff zones, red only for what works against you; night #0a0d18
    TYPE Space Grotesk 600 for titles and figures, Inter for text, Noto Sans Arabic for the Arabic message
    LAYOUT cobalt strip with title, conclusion and four figures; board of six columns with a label column on wide screens, 3 then 2 then 1 column below; sticky section links above 900px */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0c10,#e7eaf6);--mut:light-dark(#4a5172,#a5adcc);--zone:light-dark(#eef2ff,#111933);--line:light-dark(#d3d9f0,#26314f);--cob:light-dark(#1240e0,#7590ff);--fill:#1240e0;--strip:light-dark(#1240e0,#132a86);--red:light-dark(#c4001a,#ff6b7d);--redf:light-dark(#c4001a,#cf2239)}
@@ -23,7 +23,7 @@ html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,.figs b,.ch b,.vd span,.qa dt,.route b,.tl .when,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
 h1{font-weight:600;font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
-h2{font-weight:600;font-size:clamp(26px,3.2vw,36px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:30ch}
+h2{font-weight:600;font-size:clamp(26px,3.2vw,36px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:32ch}
 h3{font-weight:600;font-size:19px;line-height:1.25;margin:0 0 8px}
 p{margin:0 0 12px}
 a{color:var(--cob);text-underline-offset:2px}
@@ -38,7 +38,7 @@ li{margin:0 0 7px}
 .strip{background:var(--strip);color:#fff}
 .strip a{color:#fff}
 .strip .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(22px,4vw,60px);align-items:end}
-.strip .con{font-size:18px;line-height:1.55;max-width:60ch;margin:0}
+.strip .con{font-size:18px;line-height:1.55;max-width:62ch;margin:0}
 .strip .meta{font-size:14px;opacity:.88;margin:14px 0 0}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid #fff}
 .figs div{padding:12px 14px 12px 0;border-bottom:1px solid rgba(255,255,255,.4)}
@@ -83,7 +83,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th{text-align:left;font-weight:600;font-size:13.5px;color:var(--mut);padding:8px 14px 8px 0;border-bottom:2px solid var(--ink);vertical-align:bottom}
 td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 td:first-child{font-weight:600}
-th.n,td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.n{white-space:nowrap}
+td.n.wr{white-space:normal}
 td.neg{color:var(--red)}
 .route{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
 .route li{position:relative;margin:0;padding:20px 18px 16px 0;border-bottom:1px solid var(--line)}
@@ -146,9 +148,8 @@ button.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 @media(max-width:820px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:minmax(0,1fr)}.res{order:-1}.sbar{display:flex;position:sticky;bottom:0;justify-content:space-between;align-items:center;gap:12px;background:var(--fill);color:#fff;padding:10px 16px;font-weight:600;margin-top:12px;z-index:4}.cols2,.msgs{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
 @media(max-width:760px){.qa{grid-template-columns:minmax(0,1fr)}.qa dt{border-bottom:0;padding-bottom:4px}.qa dd{padding-top:0}}
 @media(max-width:720px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.col{border-right:1px solid var(--line)!important}.col:nth-child(odd){border-right:0!important}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}.tl .cost{text-align:left}}
-@media(max-width:600px){table{font-size:14px}th,td{padding:6px 8px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:3px 0;font-weight:400}.stack td:first-child{font-weight:600;font-size:16px}.stack td::before{content:attr(data-l);flex:0 0 7.4em;font-weight:600;color:var(--mut);font-size:13px}.stack td:first-child::before{display:none}.stack td:empty{display:none}.inp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 8px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:3px 0;font-weight:400;text-align:left;white-space:normal}.stack td:first-child{font-weight:600;font-size:16px}.stack td::before{content:attr(data-l);flex:0 0 7.4em;font-weight:600;color:var(--mut);font-size:13px}.stack td:first-child::before{display:none}.stack td:empty{display:none}.inp{grid-template-columns:minmax(0,1fr)}.strip .con{font-size:16px}.strip .meta{font-size:13px;margin-top:10px}.figs b{font-size:28px}.figs span{font-size:13px}}
 @media(max-width:520px){.route{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--ink);margin-left:8px}.route li{padding:14px 0 14px 20px}.route li::before{top:18px;left:-10px}}
-@media(max-width:600px){.strip .con{font-size:16px}.strip .meta{font-size:13px;margin-top:10px}.figs b{font-size:28px}.figs span{font-size:13px}}
 @media(max-width:470px){.board{grid-template-columns:minmax(0,1fr)}.col{border-right:0!important}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.inp{padding:14px}}
 @media(prefers-reduced-motion:no-preference){.fr .bar i{transition:width .35s ease}}
 </style>
@@ -160,23 +161,23 @@ button.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 <div class="wrap">
 <div>
 <h1>Taager from Istanbul</h1>
-<p class="con">Yes, you can sell with Taager from Istanbul with no company and no stock: start with Saudi Arabia or the UAE and withdraw to Payoneer or a Turkish bank. It is not free and not cleanly legal: beginners get no ad credit, Turkish VAT adds 20% to every ad you buy, and selling unregistered is a tolerated grey area in every market and in Turkey. Treat it as a $200 to $400 experiment, not a job.</p>
-<p class="meta">Researched on 10 December 2026 from Taager's live seller app and site, its terms, laws and official help pages, and press coverage. Points not confirmed are marked as such.</p>
+<p class="con">Yes, you can sign up and sell with Taager from Istanbul with no company and no stock, starting with Saudi Arabia or the UAE, whose wallets offer Payoneer and international transfer. It is not free and not legally clean: beginners get no ad credit, ads billed in Turkey carry 20% VAT, and selling unregistered breaks the letter of the law in most markets and in Turkey, although no case against a small seller abroad was found. Confirm in writing that Taager pays out to someone living in Turkey, then treat it as a capped test, not a job.</p>
+<p class="meta">Researched on 10 December 2026 from Taager's live seller app and site, its terms, laws and official help pages, and press coverage, then checked claim by claim against that evidence. Points not confirmed are marked as such.</p>
 </div>
 <div class="figs">
-<div><b>None</b><span>company or tax papers Taager asks for; a passport only before your first withdrawal</span></div>
-<div><b>$0</b><span>free ad credit for new sellers; ad funding is an advance for sellers already in profit</span></div>
+<div><b>None</b><span>company or tax papers in Taager's forms; an ID check comes before your first withdrawal</span></div>
+<div><b>$0</b><span>free ad credit for new sellers; ad funding is for sellers already in profit, booked as debt</span></div>
 <div><b>+20%</b><span>Turkish VAT on TikTok, Meta and Google ads billed to you in Turkey</span></div>
-<div><b class="nw">$200-400</b><span>a fair first paid test, all in; starting with zero is possible but slow</span></div>
+<div><b class="nw">$200-400</b><span>a first test of 1 or 2 products, VAT included; zero is possible but slow</span></div>
 </div>
 </div>
 </header>
 
 <section class="band boardband" aria-labelledby="board-h">
 <div class="wrap">
-<h2 id="board-h">Six markets, four gates: Saudi Arabia passes the most</h2>
+<h2 id="board-h">Six markets, four gates: Saudi Arabia and the UAE pass the most</h2>
 <div class="board" id="board"></div>
-<div class="legend"><span><i class="mk y"></i>Yes</span><span><i class="mk p"></i>Partly, or a grey area</span><span><i class="mk u"></i>Unknown</span><span><i class="mk n"></i>No</span><span>Buyer pays shipping on top of your price.</span></div>
+<div class="legend"><span><i class="mk y"></i>Good for you</span><span><i class="mk p"></i>Partly or unclear</span><span><i class="mk u"></i>Unknown</span><span><i class="mk n"></i>Against you</span><span>Buyer pays shipping on top of your price.</span></div>
 </div>
 </section>
 
@@ -191,15 +192,15 @@ button.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 <h2>Your five questions, answered</h2>
 <dl class="qa">
 <dt>Which countries can I sell into without legal papers?</dt>
-<dd><p>Taager asks for no company, licence or tax number in any of its six markets. The laws are another matter: no country clearly allows an unregistered foreigner to sell into it, so "no papers" means a tolerated grey area, not a legal right.</p><p>Ranked for someone in Istanbul: Saudi Arabia first (largest, most tools), the UAE second, then Iraq (weakest enforcement) and Oman (small; its licence law is for Omanis). Kuwait has no published shipping details yet. Egypt pays out only to Egyptian wallets and banks.</p></dd>
+<dd><p>Taager's own forms ask for no company, licence or tax number in any of its six markets. The laws are stricter: no country clearly allows an unregistered foreigner to sell into it, and Iraq, Oman, Kuwait and Egypt require a licence or registration on paper. Saudi Arabia and the UAE are workable because no case against a seller abroad was found, not because it is allowed.</p><p>Ranked for someone in Istanbul: Saudi Arabia (largest, most tools), the UAE, then Iraq (licence on paper, little enforcement so far). Oman licenses only Omanis and Kuwait has published no shipping details. Egypt pays out only to Egyptian wallets and banks.</p></dd>
 <dt>How can I work from Istanbul without investing?</dt>
-<dd><p>The account, the products and the orders cost nothing: Taager holds the stock, confirms by phone, ships and collects the cash. What costs money is bringing buyers. With $0 you rely on organic videos, WhatsApp and groups, which works but slowly; Taager's own courses assume paid ads.</p><p>Plan on about $200 to $400 for a fair first test. You withdraw by Payoneer or by international transfer to a Turkish IBAN. On the Turkish side, paid work without a work permit is a risk to size before you grow (see <a href="#papers">Papers</a>).</p></dd>
+<dd><p>Nothing is paid up front: Taager holds the stock, confirms by phone, ships and collects the cash. Two things cost money: buyers, because ads are how most sellers find them, and failures, because a shipped order that fails or comes back can cost a return fee from your wallet. With $0 you rely on organic videos, WhatsApp and groups, which works slowly; Taager's own courses assume paid ads.</p><p>Plan on about $200 to $400 all in for a first test of 1 or 2 products. The SAR and AED wallets list Payoneer and international transfer; get written confirmation that they pay someone living in Turkey before you spend. In Turkey itself, paid work without a work permit risks a fine and deportation (see <a href="#papers">Papers</a>).</p></dd>
 <dt>Are they giving ad credits?</dt>
-<dd><p>Not to beginners. The only ad money is "Funding Requests" for TikTok and Snapchat, open to sellers who are already profitable and enrolled in Taager's Business Center through an account manager, capped by their past spend. The wallet books it as "Ad Account Debt", repaid from profits.</p><p>A newcomer can earn cashback on ad spend in some challenges after delivering target order counts, loyalty rewards, and up to 100 SAR per referred seller in Saudi Arabia. Ad platforms run their own new-advertiser offers (Snapchat: up to $375, after you spend first).</p></dd>
+<dd><p>Not as free credit. The only ad money in the seller app is "Funding Requests" for TikTok and Snapchat, for sellers already in profit and enrolled in Taager's Business Center through an account manager, capped by past spend. The wallet books it as "Ad Account Debt", so it looks like an advance you repay; no fee, interest or terms are shown.</p><p>Taager also runs an Incubation Program for Gulf-focused advertisers, chosen on criteria, with unpublished benefits: apply and ask. Account managers can switch on challenges that pay cashback on ad spend for delivered-order targets (whether new sellers qualify is unclear), and Saudi Arabia pays up to 100 SAR per referred seller. Ad platforms run their own offers (Snapchat: up to $375, after you spend first).</p></dd>
 <dt>What does Taager actually do?</dt>
-<dd><p>It is a cash-on-delivery dropshipping platform for social sellers. You pick from 5,000+ products in its warehouses, set your price between a floor and a ceiling, and find the buyer. Taager confirms by phone, ships, collects the cash, handles returns, and pays you the gap between your price and its base price, about 24 hours after delivery.</p><p>Founded in Egypt in 2019, headquartered in Saudi Arabia since 2023, about $13M raised. Details under <a href="#how">How it works</a>.</p></dd>
+<dd><p>It is a cash-on-delivery dropshipping platform for social sellers. You pick from 5,000+ products in its warehouses, set your price between a floor and a ceiling, and find the buyer. Taager confirms by phone, ships, collects the cash and handles returns. You earn the gap above its base price, minus deductions such as Saudi VAT on your markup and return fees, about 24 hours after delivery.</p><p>Founded in Egypt in 2019, headquartered in Saudi Arabia since 2023, about $13M raised. Details under <a href="#how">How it works</a>.</p></dd>
 <dt>Is it worth it?</dt>
-<dd><p>Worth it as a cheap school, not as a salary. With planning numbers, a beginner's first month lands near break-even, and the 20% Turkish VAT on ads alone can turn a small profit into a loss. It pays only with a product whose profit per delivered order is at least 2.7 times your cost per lead, while at least 45% of leads end as kept deliveries.</p><p>If you need income soon, selling ad management, videos or voice-overs to other COD sellers earns faster with no money at risk (see <a href="#other">Other options</a>).</p></dd>
+<dd><p>Worth it as a cheap school, not as a salary. With planning numbers (not seller data), the sample tests below break even or lose money before tax, and all lose once 20% Turkish VAT is added. A product pays only if your profit per kept order is a large multiple of your cost per lead: about 2.7 times with VAT when 44 of 100 leads end as kept orders, about 3.8 times when only 32 do.</p><p>If you need income soon, selling ad management, videos or voice-overs to other COD sellers puts no ad money at risk. The income figures for that are rough estimates, and the same Turkish permit rules apply (see <a href="#other">Other options</a>).</p></dd>
 </dl>
 </div>
 </section>
@@ -209,16 +210,16 @@ button.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 <h2>Saudi Arabia first, UAE second, Egypt only with Egyptian accounts</h2>
 <p class="prose">Market details as Taager's live app and information pages showed them on 10 December 2026. The public site still says "merchants in 4 countries"; Oman and Kuwait are set up in the app but no launch news was found.</p>
 <div class="tw"><table class="stack">
-<thead><tr><th>Market</th><th>Status</th><th>Shipping (buyer pays)</th><th>Delivery</th><th>Buyer refund</th><th>Your payout routes</th><th>Worth knowing</th></tr></thead>
+<thead><tr><th>Market</th><th>Status</th><th>Shipping (buyer pays)</th><th>Delivery</th><th>Buyer refund</th><th>Payout routes in the wallet</th><th>Worth knowing</th></tr></thead>
 <tbody>
 <tr><td>Saudi Arabia (SAR)</td><td>Live, default market</td><td>28 SAR on the info page; 19 SAR in the app's newer example</td><td>2 to 3 days in Riyadh, Jeddah, Dammam; 4 to 5 days elsewhere</td><td>7 days</td><td>Payoneer, international transfer</td><td>15% VAT taken from the markup you add; abandoned-cart calls, Salla and Zid links, Tamara and Tabby, referral bonus</td></tr>
-<tr><td>UAE (AED)</td><td>Live</td><td class="nw">19 AED flat</td><td>24 to 48 hours</td><td>7 days</td><td>Payoneer, international transfer</td><td>Fastest delivery of the six</td></tr>
+<tr><td>UAE (AED)</td><td>Live</td><td class="nw">19 AED flat</td><td>24 to 48 hours</td><td>7 days</td><td>Payoneer, international transfer</td><td>Fastest published delivery (Iraq, Oman and Kuwait publish none)</td></tr>
 <tr><td>Iraq (IQD)</td><td>Live</td><td class="nw">7,000 IQD flat</td><td>Not stated</td><td>3 days, cash back via the courier</td><td>Payoneer, international transfer</td><td>Ask how IQD balances are converted when sent abroad</td></tr>
 <tr><td>Oman (OMR)</td><td>Live in the app, Arabic-only info page</td><td class="nw">3 OMR flat</td><td>Not stated</td><td>15-day return or exchange for faulty items</td><td>Payoneer, international transfer</td><td>Not on the public country flags</td></tr>
 <tr><td>Kuwait (KWD)</td><td>Set up, shipping details "coming soon"</td><td>Not published</td><td>Not published</td><td>Not published</td><td>Same routes in the code, untested</td><td>Treat as unlaunched</td></tr>
-<tr><td>Egypt (EGP)</td><td>Live, original market</td><td>95 to 105 EGP by area (2026 table)</td><td>2 to 5 working days</td><td>Through the after-sales form</td><td>Vodafone Cash, Orange Cash, Etisalat Cash, WE Pay, Egyptian bank (from 3,000 EGP)</td><td>No Payoneer or international transfer from the EGP wallet</td></tr>
+<tr><td>Egypt (EGP)</td><td>Live, original market</td><td>95 to 105 EGP by area (2026 table)</td><td>2 to 5 working days</td><td>Through the after-sales form</td><td>Vodafone Cash, Orange Cash, Etisalat Cash, WE Pay, Egyptian bank (from 3,000 EGP)</td><td>No Payoneer or international transfer from the EGP wallet; 5 EGP deducted per refusal at the door</td></tr>
 </tbody></table></div>
-<p class="note">Morocco is not a buyer market. Since December 2025 Taager's Morocco page recruits Moroccan sellers to sell into these six markets "without being there" and claims 8,000+ of them, which is the same setup you would use from Istanbul. There is no Turkey page.</p>
+<p class="note">Whether these routes pay out to a Payoneer account or Turkish IBAN held by someone living in Turkey is not yet confirmed. Morocco is not a buyer market: since December 2025 Taager's Morocco page recruits Moroccan sellers to sell into these markets "without being there" and claims 8,000+ of them, the same setup you would use from Istanbul. There is no Turkey page.</p>
 </div>
 </section>
 
@@ -227,13 +228,13 @@ button.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 <h2>Taager does everything except find the buyer</h2>
 <p class="who"><span><i class="dot k"></i>You</span><span><i class="dot"></i>Taager</span></p>
 <ol class="route">
-<li class="you"><b>Pick a product</b><span>5,000+ items in Taager's warehouses, with photos and videos to download. You can ask it to source others from AliExpress or Alibaba.</span></li>
-<li class="you"><b>Set your price</b><span>Anywhere between its minimum and maximum. Your profit is everything above Taager's base price; there is no separate commission.</span></li>
-<li class="you"><b>Bring the buyer</b><span>Ads, short videos, WhatsApp, a free Taager landing page, a Dukan store, or your own store linked through EasyOrders, YouCan, LightFunnels, WooCommerce, Shopify, Salla or Zid.</span></li>
-<li><b>Confirm by phone</b><span>Its call centre rings the buyer (up to 3 attempts), can upsell, and in Saudi Arabia calls back abandoned carts you upload.</span></li>
+<li class="you"><b>Pick a product</b><span>5,000+ items in Taager's warehouses, with photos and videos to download. It can source others from AliExpress or Alibaba for an advance on the quantity; a quote takes 48 hours and China delivery up to about 3 weeks.</span></li>
+<li class="you"><b>Set your price</b><span>Anywhere between its minimum and maximum. You earn the gap above Taager's base price, with no commission, minus the deductions listed below.</span></li>
+<li class="you"><b>Bring the buyer</b><span>Ads, short videos, WhatsApp, a free Taager landing page, or your own store linked through EasyOrders, YouCan, LightFunnels, WooCommerce, Shopify, Salla or Zid.</span></li>
+<li><b>Confirm by phone</b><span>Its call centre calls the buyer up to 7 times over 3 days (a newer FAQ says up to 3), can upsell, and in Saudi Arabia calls back abandoned carts you upload.</span></li>
 <li><b>Ship</b><span>From its own warehouses, 1 to 5 days depending on the market.</span></li>
 <li><b>Collect the cash</b><span>At the door. In Saudi Arabia also by card, Apple Pay, STC Pay, Tamara or Tabby.</span></li>
-<li><b>Credit your profit</b><span>Shown 6 to 12 hours after delivery, withdrawable after 24 hours. A refused order earns nothing; a failed shipment can cost a return fee.</span></li>
+<li><b>Credit your profit</b><span>Shown 6 to 12 hours after delivery, withdrawable after 24 hours. Refused orders earn nothing; a failed or returned shipment can cost a return fee, taken from your wallet or your next earnings.</span></li>
 <li class="you"><b>Withdraw</b><span>Payoneer or bank transfer, sent within 6 to 12 business hours (up to 24 hours per its Morocco FAQ).</span></li>
 </ol>
 <div class="cols2">
@@ -242,13 +243,14 @@ button.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 <li>About $13M raised in total, including a $6.75M pre-Series B in February 2025 led by Norrsken22; BECO Capital is an investor.</li>
 <li>Claims 78,000+ sellers and 15M+ orders (self-reported; it said 45,000+ in February 2025 and 65,000+ in December 2025).</li>
 <li>Opened a Morocco seller hub in December 2025 and a China sourcing office in April 2026.</li>
-<li>No layoffs, lawsuits or scam allegations turned up. Seller reviews and app ratings were not checked.</li>
+<li>No layoffs, lawsuits or scam allegations appeared in the material gathered, but no dedicated search for them could be run, and seller reviews and app ratings were not checked.</li>
 </ul></div>
-<div class="panel"><h3>The tools are free; the terms favour Taager</h3><ul>
-<li>Free: landing pages, the Dukan store builder, store integrations, an API and bulk Excel upload, Taager Academy courses (about 75 videos), live chat, and product samples once you show you are serious.</li>
+<div class="panel"><h3>The tools are free; the deductions and terms favour Taager</h3><ul>
+<li>Free: landing pages, store integrations, an API and bulk Excel upload, Taager Academy courses (about 75 videos) and live chat. Dukan, its store builder, is reaching accounts gradually, price not found. Product samples are mentioned only on the Morocco page, price not stated.</li>
 <li>Copilot (autonomous.taager.com) claims 24 ready ads in under half an hour, in each market's dialect; its price was not found.</li>
-<li>Product locking: after a product proves itself you can reserve stock (deposit about 30%, at least 50 pieces) so other sellers cannot sell it.</li>
-<li>Terms (July 2024): Egyptian law and courts only; Taager can close an account with or without notice; claims expire after one year; liability is capped at a token amount.</li>
+<li>Deductions from your profit: in Saudi Arabia 15% VAT on any markup above the minimum profit; call-centre discounts to save a sale (capped at a share of your profit); 3% of the order if you turn on Tamara; payment-processing and Saudi national-address fees; customer-compensation and fake-ad deductions; return fees.</li>
+<li>Product locking: once a product is proven you can reserve at least 50 pieces for a deposit of about 30% of their value without your profit (about 1,800 SAR for 50 pieces of the Saudi sample below). It comes back as deliveries come in, half at a 30% delivery rate and all at 70%. Miss the 20%, 30%, 50% and 70% sell-through targets at 5, 10, 14 and 21 days and Taager may open the product to others.</li>
+<li>Terms (July 2024): Egyptian law and courts only; Taager can close an account with or without notice; claims expire after one year; liability is capped at a token amount; features can change monthly.</li>
 </ul></div>
 </div>
 </div>
@@ -258,48 +260,48 @@ button.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 <div class="wrap">
 <h2>Taager asks for no papers; the law in each country and in Turkey does</h2>
 <div class="cols">
-<div class="panel"><h3>Taager: an ID, nothing more</h3><ul>
-<li>Sign up with email or Google and a WhatsApp number. Turkey (+90) is in the list; codes arrive by WhatsApp only.</li>
+<div class="panel"><h3>Taager: an ID check, nothing more</h3><ul>
+<li>Sign up with email or Google and a WhatsApp number. Turkey (+90) is in the list; sign-up codes arrive by WhatsApp only, withdrawal codes by email.</li>
 <li>Be 18 or older, give true details, hold one account. A second account is blocked from ordering and withdrawing.</li>
-<li>Before the first withdrawal: a photo of your ID or passport, reviewed within one business day. The form uses Egyptian ID wording, so confirm that a foreign passport is fine.</li>
-<li>No company, commercial register, tax number or residence permit is asked for anywhere in sign-up, profile, verification or withdrawal.</li>
+<li>Before the first withdrawal: phone verification and a photo of your ID or passport, reviewed within one business day; some accounts are sent to an outside verification link instead. The manual form uses Egyptian ID wording, so confirm that a foreign passport passes before you spend on ads.</li>
+<li>None of the sign-up, profile, identity or withdrawal forms reviewed asks for a company, commercial register, tax number or residence permit.</li>
 </ul></div>
-<div class="panel"><h3>The markets: grey, not green</h3><ul>
-<li><b>Saudi Arabia:</b> the 2019 e-commerce law also covers sellers abroad who target Saudi buyers (fines up to SAR 1 million). Paid promotion needs a Mawthooq licence (about SAR 15,000 for 3 years). No case against a seller abroad was found. Never use a Saudi person's name, ID, account or register: the Anti-Concealment Law carries up to 5 years in prison and SAR 5 million.</li>
-<li><b>UAE:</b> selling licences are for residents. An advertiser permit has been required since February 2026 (visitors: AED 500 for 3 months through an agency); fines start at AED 10,000. No case against a seller abroad was found.</li>
-<li><b>Iraq:</b> a 2025 regulation requires an e-trader licence, foreigners included; enforcement is still weak.</li>
+<div class="panel"><h3>The markets: grey at best</h3><ul>
+<li><b>Saudi Arabia:</b> the 2019 e-commerce law also covers sellers abroad who target Saudi buyers (fines up to SAR 1 million). Advertising on social media to Saudi audiences needs a Mawthooq licence (SAR 15,000 for 3 years), and the regulator says advertisers abroad need it too; non-GCC foreigners cannot hold the individual licence, leaving a licensed Saudi agency or an investment licence. Whether a seller's own product ads count is unsettled. No penalty on a seller abroad was found, though in September 2025 five Saudi businesses were reportedly referred for using unlicensed advertisers abroad. Never use a Saudi person's name, ID, account or register: the Anti-Concealment Law carries up to 5 years in prison and SAR 5 million.</li>
+<li><b>UAE:</b> selling licences are for residents. An advertiser permit has been required since about 1 February 2026; non-residents can only get a visitor permit (AED 500 for 3 months, through an accredited agency), and whether it reaches someone who never enters the UAE is unsettled. Social-media advertising without it is fined AED 20,000 to 50,000 (AED 10,000 is the fine for ads that break content rules). No case against a seller abroad was found.</li>
+<li><b>Iraq:</b> a 2025 regulation requires an e-trader licence, with a commercial register and tax number, foreigners included. It may be aimed at platforms more than marketers, and enforcement was still at the awareness stage in early 2026.</li>
 <li><b>Oman:</b> online stores need a licence, and individual licences are for Omanis.</li>
-<li><b>Kuwait:</b> a 2026 law requires online sellers and paid advertisers to register and be licensed.</li>
-<li><b>Egypt:</b> online sellers must register for income tax within 30 days; since March 2026 couriers and payment firms are told to work only with registered sellers.</li>
-<li>In your favour: Taager owns the stock, invoices the buyer and delivers, so most consumer duties sit with Taager. Its terms do not say whether you count as a seller or a marketer. Ask.</li>
+<li><b>Kuwait:</b> a 2026 decree-law requires anyone selling or advertising online to register or hold a licence, and influencers targeting Kuwait to be licensed. Its start date is disputed and no source says how it treats sellers abroad.</li>
+<li><b>Egypt:</b> online sellers must register for income tax within 30 days, and since March 2026 couriers and payment firms are told to work only with registered sellers. Whether this reaches a non-resident marketer is unclear.</li>
+<li>Possibly in your favour: Taager owns the stock, delivers and sends an invoice, which suggests it is the seller to the buyer. That is an inference: its terms do not say so, and it ships without its own name, so buyers may see you as the seller. If you are the legal seller, the laws above apply to you. Get Taager's answer in writing.</li>
 </ul></div>
 <div class="panel hot"><h3>Turkey, where you live: the bigger gap</h3><ul>
-<li>A residence permit is not a work permit, and Turkish law has no exemption for online work for foreign clients (Ministry of Labour).</li>
-<li>2026 fine for working independently without a permit: TRY 82,010 (about $1,600), plus referral for deportation and a possible entry ban. No case against a small home seller was found: low chance, high impact.</li>
+<li>A residence permit is not a work permit, and no Turkish law exempts online work for foreign clients (Ministry of Labour). Some call it a grey area; the better-supported reading is that running ads and handling orders from Istanbul is work that needs a permit.</li>
+<li>2026 fine for working independently without a permit: TRY 82,010 (about $1,600), plus referral for deportation and a possible entry ban. No case against a small home seller was found.</li>
 <li>More than 6 months a year in Turkey makes you tax resident; Taager profits are taxable income (2026 rates 15% to 40%).</li>
-<li>Ways to formalize: the digital nomad permit ($3,000 a month, a degree, age 21 to 55, passports from about 35 mostly Western countries); an Ltd company (TRY 50,000 capital) with a work permit; or a sole proprietorship with an independent permit (rarely granted, fee TRY 125,802). Under temporary protection you can apply for a work permit 6 months after registering.</li>
-<li>Formal status costs about $270 to $330 a month (accountant and social security) and pays off once you reliably net about $1,000 to $1,500 a month. Until then: a small test, in your own name and accounts, statements kept.</li>
+<li>Ways to formalize: the digital nomad permit ($3,000 a month, a degree, age 21 to 55, only about 35 mainly European and North American nationalities, no Arab country); an Ltd company (TRY 50,000 capital, payable within 24 months) with a work permit for you as founder, which normally needs 5 Turkish employees per foreigner, though since 3 August 2026 that test is waived for up to 3 foreigners with 1 year of legal stay in the last 3 (confirm it covers founders); or a sole proprietorship with an independent permit (rarely granted, fee TRY 125,802). Under temporary protection you can apply for a work permit 6 months after registering.</li>
+<li>A sole proprietorship costs about $270 to $330 a month in accountant and social-security fees, about $480 to $540 a month in year 1 with the permit fee spread out, plus income tax; Ltd costs were not researched. Formalizing pays off only once you net well above about $1,000 to $1,500 a month. Until then: a small test, in your own name and accounts, statements kept.</li>
 </ul></div>
 </div>
-<p class="note">This is research, not legal advice. Book one Turkish immigration lawyer and one accountant (SMMM) consultation once income is steady.</p>
+<p class="note">This is research, not legal advice. Book one Turkish immigration lawyer and one accountant (SMMM) consultation before you scale.</p>
 </div>
 </section>
 
 <section class="band" id="paid">
 <div class="wrap">
-<h2>Getting paid in Istanbul: Payoneer or a bank transfer, nothing else</h2>
+<h2>Getting paid in Istanbul: Payoneer or a bank transfer, once Taager confirms</h2>
 <div class="tw"><table class="stack">
 <thead><tr><th>Route</th><th>From Turkey?</th><th>Cost and notes</th></tr></thead>
 <tbody>
-<tr><td>Payoneer</td><td>Yes</td><td>Offered on every non-Egypt Taager wallet. Withdrawing to a Turkish bank costs about 1.2% to 4% plus an exchange-rate markup, 1 to 3 business days.</td></tr>
-<tr><td>International transfer (IBAN and SWIFT) to a Turkish bank</td><td>Yes</td><td>Offered on every non-Egypt wallet. Intermediary banks often take about $20 to $30 per transfer (third-party figure). Ask Taager which currency it sends.</td></tr>
+<tr><td>Payoneer</td><td>Works for Turkey residents (2026 guides)</td><td>Listed on every non-Egypt Taager wallet; whether Taager pays a Turkey-resident account end to end is unconfirmed. Withdrawing to a Turkish bank costs about 1.2% to 4% plus an exchange-rate markup, 1 to 3 business days.</td></tr>
+<tr><td>International transfer (IBAN and SWIFT) to a Turkish bank</td><td>Likely; ask Taager</td><td>Listed on every non-Egypt wallet; ask which currency it sends. Intermediary banks often take about $20 to $30 per transfer (third-party figure), 10% or more on sums under about $300, so send larger batches.</td></tr>
 <tr><td>Egyptian wallets or bank</td><td>Only with your own Egyptian accounts</td><td>The only routes from the EGP wallet; bank transfer from 3,000 EGP.</td></tr>
 <tr><td>Wise</td><td>No</td><td>Cannot receive money for Turkey residents since May 2023.</td></tr>
 <tr><td>PayPal</td><td>No</td><td>Closed in Turkey since 2016.</td></tr>
 <tr><td>Papara</td><td>Avoid</td><td>Placed under a state trustee in 2025 and sold to Emlak Katılım in 2026.</td></tr>
 <tr><td>Relatives' accounts, P2P crypto</td><td>Avoid</td><td>Weak legally; crypto payments banned since 2021 and stablecoin transfers capped; frozen accounts are common.</td></tr>
 </tbody></table></div>
-<p class="prose">Taager publishes no withdrawal fee or exchange rate for Payoneer or international transfers, and its wallet has a "Fee" line. Budget 3% to 8% for payout friction until you know. Ads are billed daily while profit lands 3 to 8 days later, so keep one to two weeks of ad budget as float.</p>
+<p class="prose">Taager publishes no withdrawal fee or exchange rate for these routes, and its wallet has a "Fee" line. Budget 3% to 8% through Payoneer until you know. Saudi payers can also withhold 5% to 15% tax on services paid to non-residents, and Egyptian payers 20%; whether Taager does is unknown. Ads are billed daily while profit lands 3 to 8 days later, so keep one to two weeks of ad budget as float.</p>
 </div>
 </section>
 
@@ -311,22 +313,23 @@ button.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 <div class="tw"><table class="stack">
 <thead><tr><th>Program</th><th>Who gets it</th><th>Value</th></tr></thead>
 <tbody>
-<tr><td>Funding Requests (TikTok, Snapchat)</td><td>Profitable sellers in the Business Center, via an account manager</td><td>An advance booked as debt; daily cap from past spend</td></tr>
-<tr><td>Ad-spend cashback challenges</td><td>Sellers who hit delivered-order targets set by their manager</td><td>Set per challenge</td></tr>
+<tr><td>Funding Requests (TikTok, Snapchat)</td><td>Profitable sellers in the Business Center, via an account manager</td><td>Booked as "Ad Account Debt", so likely an advance; no fee or repayment terms shown; daily cap from past spend</td></tr>
+<tr><td>Incubation Program</td><td>Gulf-focused advertisers chosen on criteria (the form asks nationality and residence)</td><td>Not published; ask</td></tr>
+<tr><td>Ad-spend cashback challenges</td><td>Sellers whose manager switches a challenge on; tied to delivered-order targets</td><td>Set per challenge; unclear for new sellers</td></tr>
 <tr><td>Egypt monthly challenge</td><td>48%+ delivery rate and 20+ delivered orders in Egypt</td><td>+1 EGP per order per level, at least 10 EGP at level 6</td></tr>
 <tr><td>Loyalty tiers</td><td>Monthly, Blue up to Gold</td><td>Wallet rewards</td></tr>
 <tr><td>Saudi referral</td><td>You refer a seller who delivers 10 orders in their first month</td><td>Up to 100 SAR</td></tr>
 <tr><td>Golden Leaders</td><td>Closed 21 February 2024</td><td>Was up to $500 ad credit</td></tr>
 </tbody></table></div>
-<p class="note">Free help instead of cash: product photos and videos, Copilot ads, landing pages, Dukan, Academy courses, call-centre upsell and abandoned-cart calls.</p>
+<p class="note">Help instead of cash: product photos and videos, landing pages, Academy courses, call-centre upsell and abandoned-cart calls are free; Copilot and Dukan prices were not found.</p>
 </div>
 <div class="panel"><h3>What advertising from Turkey costs</h3><ul>
-<li>+20% Turkish VAT: TikTok charges it to Turkey accounts without a VAT ID, Meta adds it when the billing address is in Turkey, Google charges individual accounts.</li>
+<li>+20% Turkish VAT: TikTok charges it to Turkey accounts without a VAT ID, Meta adds it when the billing address is in Turkey, Google charges individual accounts. Snapchat was not checked.</li>
 <li>+1.5% to 3.5% foreign-currency fee on Turkish cards; enable online and foreign use first.</li>
 <li>Meta's 5% and Google's 4.5% Turkey fees apply only to ads shown in Turkey, not to Gulf or Egyptian audiences.</li>
 <li>New-advertiser offers: Snapchat gives up to $375 when you create your first ad (a 2026 guide says after spending about $350); TikTok's vary by region and are not guaranteed; Meta has none standing. Check eligibility from Turkey inside each ads manager.</li>
-<li>A typical product test: Snapchat in Saudi Arabia at 75 to 190 SAR a day for at least 4 days (2026 Arabic guides).</li>
-<li>Paying influencers instead needs licences: Mawthooq in Saudi Arabia, the advertiser permit in the UAE, the new licence in Kuwait.</li>
+<li>A typical product test: Snapchat in Saudi Arabia at 75 to 190 SAR a day for at least 4 days, so 300 to 760 SAR (about $80 to $200 before VAT) per product (2026 Arabic guides).</li>
+<li>Licences may cover your own ads, not only influencers: see Mawthooq, the UAE permit and Kuwait's licence under <a href="#papers">Papers</a>.</li>
 </ul></div>
 </div>
 </div>
@@ -334,22 +337,22 @@ button.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 
 <section class="band" id="money">
 <div class="wrap">
-<h2>A beginner usually lands near break-even</h2>
-<p class="prose">You earn only on delivered, kept orders. Refused orders earn nothing, and a shipped order that fails can cost a return fee: the info pages show 5 SAR or 5 EGP and zero in the UAE, Iraq and Oman, but the real fee is set per order at checkout and Taager's own note suggests it can approach the shipping cost. With 60% of leads confirmed and 75% of those delivered, about 44 of 100 leads become paid orders, so your profit per delivered order must be at least 2.3 times your cost per lead, or 2.7 times with Turkish VAT.</p>
+<h2>With Turkish VAT the sample tests lose money; break-even is the good case</h2>
+<p class="prose">You earn only on delivered, kept orders. Refused orders earn nothing, and a shipped order that fails can cost a return fee: the info pages show 5 SAR or 5 EGP and zero in the UAE, Iraq and Oman, but the real fee is set per order at checkout and Taager's own note suggests it can approach the shipping cost. In the Saudi sample funnel (60% confirmed, 75% delivered, 2% returned, so 44 kept orders per 100 leads) your profit per kept order must be at least 2.3 times your cost per lead before tax, about 2.7 times with 20% Turkish VAT, and about 3.2 times if the return fee is near the 28 SAR shipping cost or if Taager withholds 15% tax.</p>
 <div class="calc">
 <form class="inp" id="calc" autocomplete="off">
 <label class="full" for="mk"><span>Market</span>
 <select id="mk"><option value="sa">Saudi Arabia (SAR)</option><option value="ae">UAE (AED)</option><option value="eg">Egypt (EGP)</option><option value="iq">Iraq (IQD)</option><option value="om">Oman (OMR)</option></select></label>
 <label for="bud"><span>Ad budget, before tax (<b class="cu">SAR</b>)</span><input id="bud" type="number" inputmode="decimal" min="0" step="any"></label>
 <label for="cpl"><span>Cost per lead, an order placed (<b class="cu">SAR</b>)</span><input id="cpl" type="number" inputmode="decimal" min="0" step="any"></label>
-<label for="pr"><span>Your profit per delivered order (<b class="cu">SAR</b>)</span><input id="pr" type="number" inputmode="decimal" min="0" step="any"></label>
+<label for="pr"><span>Your profit per kept order, after deductions (<b class="cu">SAR</b>)</span><input id="pr" type="number" inputmode="decimal" min="0" step="any"></label>
 <label for="fee"><span>Return fee per failed shipment (<b class="cu">SAR</b>)</span><input id="fee" type="number" inputmode="decimal" min="0" step="any"></label>
 <label for="cf"><span>Confirmed by phone (% of leads)</span><input id="cf" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
 <label for="dl"><span>Delivered (% of confirmed)</span><input id="dl" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
 <label for="rt"><span>Returned after delivery (%)</span><input id="rt" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
 <label class="chk" for="vat"><input id="vat" type="checkbox" checked>Ads billed to me in Turkey (+20% VAT)</label>
 <div class="btns full"><button type="button" id="reset">Reset to sample</button></div>
-<p class="note full" style="margin:0">Sample numbers are hypothetical products from the research; costs per lead are planning guesses. Replace them with your own after 50 to 100 leads.</p>
+<p class="note full" style="margin:0">Sample numbers are hypothetical products from the research; costs per lead are planning guesses. Try the return fee at the shipping cost for the stress case. Swap in your own numbers once you have 30 to 60 leads, and trust them after about 100.</p>
 </form>
 <div class="res" aria-live="polite">
 <p class="lbl">Net result of the test</p>
@@ -362,14 +365,14 @@ button.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 <div class="sbar" aria-hidden="true"><span>Net result</span><span id="sbnet"></span></div>
 </div>
 <h3 style="margin-top:30px">Three sample tests, and what breaks them</h3>
-<div class="tw"><table>
-<thead><tr><th>Sample test</th><th class="n">Net</th><th class="n">Same ads plus 20% VAT</th><th class="n">Weak funnel</th><th class="n">Break-even cost per lead</th></tr></thead>
+<div class="tw"><table class="stack">
+<thead><tr><th>Sample test</th><th class="n">Before tax</th><th class="n">With 20% VAT</th><th class="n">With VAT, return fee at shipping cost</th><th class="n">With VAT, weak funnel</th><th class="n">Break-even cost per lead</th></tr></thead>
 <tbody>
-<tr><td>Saudi Arabia: 179 SAR price, 55.5 SAR profit, 3,000 SAR ads at 20 SAR a lead</td><td class="n">+552 SAR</td><td class="n neg">&minus;48 SAR</td><td class="n neg">&minus;514 SAR</td><td class="n">23.7 SAR (19.7 with VAT)</td></tr>
-<tr><td>Egypt: 349 EGP price, 99 EGP profit, 10,000 EGP ads at 40 EGP a lead</td><td class="n">+1,609 EGP</td><td class="n neg">&minus;391 EGP</td><td class="n neg">&minus;1,671 EGP</td><td class="n">46.4 EGP (38.7 with VAT)</td></tr>
-<tr><td>UAE: 149 AED price, 53.5 AED profit, 3,000 AED ads at 25 AED a lead</td><td class="n neg">&minus;169 AED</td><td class="n neg">&minus;769 AED</td><td class="n neg">&minus;976 AED</td><td class="n">23.6 AED (19.7 with VAT)</td></tr>
+<tr><td>Saudi Arabia: 179 SAR price, 55.5 SAR profit, 3,000 SAR of ads at 20 SAR a lead</td><td class="n">+552 SAR</td><td class="n neg">&minus;48 SAR</td><td class="n neg">&minus;596 SAR</td><td class="n neg">&minus;1,114 SAR</td><td class="n wr">23.7 SAR (19.7 with VAT)</td></tr>
+<tr><td>Egypt: 349 EGP price, 99 EGP profit, 10,000 EGP of ads at 40 EGP a lead</td><td class="n">+1,609 EGP</td><td class="n neg">&minus;391 EGP</td><td class="n wr">5 EGP per refusal published for 2026</td><td class="n neg">&minus;3,671 EGP</td><td class="n wr">46.4 EGP (38.7 with VAT)</td></tr>
+<tr><td>UAE: 149 AED price, 53.5 AED profit, 3,000 AED of ads at 25 AED a lead</td><td class="n neg">&minus;169 AED</td><td class="n neg">&minus;769 AED</td><td class="n neg">&minus;1,131 AED</td><td class="n neg">&minus;1,576 AED</td><td class="n wr">23.6 AED (19.7 with VAT)</td></tr>
 </tbody></table></div>
-<p class="note">Base funnel: 60 to 65% confirmed, 75% delivered, 2% returned. Weak funnel: 50 to 55%, 65%, 3%. Your own store with a fulfilment partner would leave about 25% more room per lead, but needs about 7,000 SAR of stock, VAT registration and papers; it makes sense only after a product is proven.</p>
+<p class="note">Base funnel: 60 to 65% confirmed, 75% delivered, 2% returned. Weak funnel: 50 to 55%, 65%, 3%. Return fee at shipping: 28 SAR and 19 AED. These samples spend about $800 of ads each in Saudi Arabia and the UAE, more than the first test in the plan below. Your own store with a fulfilment partner would leave about 25% more room per lead, but needs about 7,000 SAR of stock, VAT registration and papers; it makes sense only after a product is proven.</p>
 </div>
 </section>
 
@@ -377,11 +380,11 @@ button.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 <div class="wrap">
 <h2>A 90-day plan that risks $200 to $400</h2>
 <ol class="tl">
-<li><span class="when">Days 1 to 3</span><div><b>Get answers in writing, then open the account.</b><ul><li>Send Taager the questions below and keep the replies.</li><li>Sign up with email and your +90 WhatsApp number, choose Saudi Arabia, and pick "0 orders, just starting" so you get an account manager.</li><li>Verify your passport and open Payoneer.</li></ul></div><span class="cost">$0</span></li>
-<li><span class="when">Weeks 1 to 2</span><div><b>Learn, shortlist, post for free.</b><ul><li>Watch Taager Academy. Shortlist 5 products that show well in a 15-second video, have a low rejection rate on Taager's product page, make no health claims, and whose minimum profit is at least 2.7 times your expected cost per lead.</li><li>Build a free landing page or Dukan store. Post 1 to 3 short videos a day in Saudi dialect on TikTok and Snapchat, using Taager's videos or Copilot.</li><li>Goal: first organic orders and your real confirmation rate.</li></ul></div><span class="cost">$0</span></li>
-<li><span class="when">Weeks 3 to 6</span><div><b>One paid test, one platform, one market.</b><ul><li>Snapchat or TikTok in Saudi Arabia: 3 products at 75 to 190 SAR a day each, at least 4 days. Claim any new-advertiser credit your account shows.</li><li>Track cost per lead, confirmation and delivery daily; use Taager's "Break even CPA" view and the calculator above.</li><li>Kill a product when fewer than 40 to 45% of leads end delivered, or ad cost per delivered order exceeds your profit per order.</li></ul></div><span class="cost">$150 to $300 plus 20% VAT</span></li>
-<li><span class="when">Weeks 7 to 10</span><div><b>Feed the winner only.</b><ul><li>Raise its budget gradually; add 2-piece offers and Taager's upsell; upload abandoned carts for call-backs.</li><li>Test the same winner in the UAE.</li></ul></div><span class="cost">Reinvest profit only</span></li>
-<li><span class="when">Weeks 11 to 13</span><div><b>Decide.</b><ul><li>Two profitable months: ask your manager about cashback challenges, loyalty rewards and Business Center funding; consider locking stock of the winner; book the lawyer and accountant.</li><li>Not profitable: stop ads, keep the skills, and switch to selling services to COD sellers.</li></ul></div><span class="cost">Go or stop</span></li>
+<li><span class="when">Days 1 to 3</span><div><b>Get answers in writing, then open the account.</b><ul><li>Send Taager the questions below and keep the replies. Stop here if it will not pay out to someone living in Turkey.</li><li>Sign up only on taager.com or Taager's own app (com.taager.merchant) with email and your +90 WhatsApp number; choose Saudi Arabia, and pick "0 orders, just starting" so you get an account manager.</li><li>Pass the ID check and open Payoneer.</li></ul></div><span class="cost">$0</span></li>
+<li><span class="when">Weeks 1 to 2</span><div><b>Learn, shortlist, post for free.</b><ul><li>Watch Taager Academy. Shortlist 5 products that show well in a 15-second video, have a low rejection rate on Taager's product page, make no health claims, and whose minimum profit is about 3 times your expected cost per lead.</li><li>Build a free landing page (or a Dukan store if your account has it). Post 1 to 3 short videos a day in Saudi dialect on TikTok and Snapchat, using Taager's videos or Copilot. Advertising to Saudi audiences may fall under Mawthooq, so keep it small until Taager or a lawyer answers.</li><li>Goal: first organic orders and your real confirmation rate.</li></ul></div><span class="cost">$0</span></li>
+<li><span class="when">Weeks 3 to 6</span><div><b>One paid test, one platform, one market.</b><ul><li>Snapchat or TikTok in Saudi Arabia: 1 or 2 products, one after another, at 75 to 190 SAR a day for at least 4 days each. Claim any new-advertiser credit your account shows.</li><li>Track cost per lead, confirmation and delivery daily; use Taager's "Break even CPA" view and the calculator above.</li><li>Kill a product when fewer than 40 to 45% of leads end delivered, or ad cost per delivered order exceeds your profit per order.</li></ul></div><span class="cost">$150 to $300 plus 20% VAT</span></li>
+<li><span class="when">Weeks 7 to 10</span><div><b>Feed the winner only.</b><ul><li>Raise its budget gradually; add 2-piece offers and Taager's upsell; upload abandoned carts for call-backs.</li><li>Try the UAE only after the advertiser-permit question is answered, and only if the UAE numbers clear the same rule (the UAE sample loses money even before tax).</li></ul></div><span class="cost">Reinvest profit only</span></li>
+<li><span class="when">Weeks 11 to 13</span><div><b>Decide.</b><ul><li>Two profitable months: ask your manager about cashback challenges, loyalty rewards, Business Center funding and the Incubation Program; read the locking terms before reserving stock; book the lawyer and accountant.</li><li>Not profitable: stop ads, keep the skills, and switch to selling services to COD sellers.</li></ul></div><span class="cost">Go or stop</span></li>
 </ol>
 <h3 style="margin-top:30px">Questions to send Taager first</h3>
 <p class="prose">Their live chat runs around the clock. Fill in your nationality before sending.</p>
@@ -390,23 +393,23 @@ button.solid{background:var(--fill);border-color:var(--fill);color:#fff}
 <p class="msg" id="msg-en">Hello. I live in Istanbul, Turkey, and want to sell into Saudi Arabia and the UAE through Taager.
 1. Can I register and sell from Turkey with a Turkish WhatsApp number?
 2. Will identity verification accept my passport (nationality: ____) and a Turkish address?
-3. Which withdrawal methods can I use from Turkey: Payoneer, or an international transfer to a Turkish IBAN? In which currency, with what fees and what minimum?
+3. Can you pay my profits to a Payoneer account or by international transfer to a Turkish IBAN while I live in Turkey? In which currency, with what fees and what minimum?
 4. What is the actual return fee per failed or returned order in Saudi Arabia and the UAE?
 5. Who is the legal seller to the customer? Do I need any licence or registration (for example a Saudi commercial register or Mawthooq) to advertise Taager products on my own accounts?
 6. Do you withhold any tax from my profits?
-7. Which ad support can a new seller get (cashback challenges, loyalty rewards, Business Center funding), and on what criteria?
-8. Is Copilot free? Do you run a beginner program like the Morocco one for sellers in Turkey?
+7. Which ad support can a new seller get (cashback challenges, loyalty rewards, Business Center funding, the Incubation Program), and on what criteria?
+8. Is Copilot free, and is Dukan available on my account? Do you run a beginner program like the Morocco one for sellers in Turkey?
 Thank you.</p></div>
 <div><div class="btns"><button type="button" class="solid" data-copy="msg-ar">Copy Arabic</button></div>
 <p class="msg" id="msg-ar" dir="rtl" lang="ar">مرحبًا، أنا مقيم في إسطنبول بتركيا وأريد البيع في السعودية والإمارات عبر تاجر.
 1. هل يمكنني التسجيل والبيع من تركيا برقم واتساب تركي؟
 2. هل يُقبل توثيق الهوية بجواز سفري (الجنسية: ____) وعنوان في تركيا؟
-3. ما طرق سحب الأرباح المتاحة لي من تركيا: بايونير أو تحويل بنكي دولي إلى حساب IBAN تركي؟ وبأي عملة، وما الرسوم والحد الأدنى؟
+3. هل يمكنكم تحويل أرباحي إلى حساب بايونير أو بتحويل بنكي دولي إلى حساب IBAN تركي وأنا مقيم في تركيا؟ وبأي عملة، وما الرسوم والحد الأدنى؟
 4. كم رسوم الإرجاع الفعلية للطلب الذي لم يُسلَّم أو أُرجع في السعودية والإمارات؟
 5. من البائع القانوني أمام العميل؟ وهل أحتاج أي ترخيص أو تسجيل (مثل سجل تجاري سعودي أو رخصة موثوق) للإعلان عن منتجات تاجر في حساباتي؟
 6. هل تقتطعون أي ضرائب من أرباحي؟
-7. ما الدعم الإعلاني المتاح للتاجر الجديد (تحديات الكاش باك، مكافآت الولاء، تمويل مركز الأعمال)؟ وما الشروط؟
-8. هل خدمة Copilot مجانية؟ وهل لديكم برنامج للمبتدئين في تركيا مثل برنامج المغرب؟
+7. ما الدعم الإعلاني المتاح للتاجر الجديد (تحديات الكاش باك، مكافآت الولاء، تمويل مركز الأعمال، برنامج الاحتضان)؟ وما الشروط؟
+8. هل خدمة Copilot مجانية، وهل متجر دكان متاح في حسابي؟ وهل لديكم برنامج للمبتدئين في تركيا مثل برنامج المغرب؟
 شكرًا لكم.</p></div>
 </div>
 </div>
@@ -414,17 +417,20 @@ Thank you.</p></div>
 
 <section class="band" id="risks">
 <div class="wrap">
-<h2>Most risk sits in ad spend and in Turkey, not in Taager</h2>
+<h2>Most risk sits in ad spend and in the law, less in Taager itself</h2>
 <div class="tw"><table class="stack">
 <thead><tr><th>Risk</th><th>What limits it</th></tr></thead>
 <tbody>
 <tr><td>Ad money lost on products that do not deliver</td><td>Small tests, the kill rule above, and judging ads by cost per delivered order, never by cost per lead.</td></tr>
 <tr><td>Return fees higher than the info pages show</td><td>Read the return fee in the cart before you order; plan as if it equals the shipping fee.</td></tr>
-<tr><td>Taager changes prices, fees or terms, or closes the account</td><td>Withdraw often instead of holding a balance; keep your own records of orders and payouts.</td></tr>
+<tr><td>Tax withheld from your profit</td><td>Ask Taager (question 6). Until it answers, require about 3.2 times your cost per lead.</td></tr>
+<tr><td>Taager changes prices, fees or terms, or closes the account</td><td>Withdraw regularly instead of holding a large balance (batch bank transfers to limit fixed fees); keep your own records of orders and payouts.</td></tr>
 <tr><td>Ad account bans and Taager's fake-ad deductions</td><td>Show the real product and the full price including shipping; no health or miracle claims.</td></tr>
-<tr><td>Hundreds of sellers on the same product</td><td>Find your own angle and dialect; lock stock once a product is proven.</td></tr>
-<tr><td>Licence rules in the buyer's country</td><td>Your own name and accounts only; never a Saudi person's ID or register; no paid influencers without a licence.</td></tr>
+<tr><td>Many sellers on the same shared-catalogue product</td><td>Find your own angle and dialect; consider locking stock once a product is proven.</td></tr>
+<tr><td>Locked stock that sells slowly</td><td>Lock only after a proven month; missed sell-through targets reopen the product, and the deposit returns only as deliveries come in.</td></tr>
+<tr><td>Licence rules in the buyer's country</td><td>Your own name and accounts only; never a Saudi person's ID or register; only licensed influencers. Before scaling, get a lawyer's view on whether your own ads into Saudi Arabia, the UAE or Kuwait need Mawthooq, the UAE permit or Kuwait's licence.</td></tr>
 <tr><td>Turkish work permit and tax</td><td>Keep it a small test, keep statements, formalize once income is steady.</td></tr>
+<tr><td>Fake ad credit and look-alike apps</td><td>People selling "Taager ad credit" are a likely scam, and the Play Store app "Tager - تاجر" (com.cloudtecheg.tager) is not Taager's. Use taager.com and its own app only; never pay anyone for credit.</td></tr>
 <tr><td>Cash squeeze</td><td>One to two weeks of ad budget as float; scale from profit, not from savings.</td></tr>
 </tbody></table></div>
 </div>
@@ -432,12 +438,12 @@ Thank you.</p></div>
 
 <section class="band zone" id="rivals">
 <div class="wrap">
-<h2>Few rivals copy Taager's full model; Zambeel is the one to compare</h2>
+<h2>Few rivals copy Taager's full model; Zambeel is the one to check</h2>
 <p class="prose">Most so-called competitors cover one step of the chain: fulfilment for sellers who own stock, store builders, or affiliate networks. Only Zambeel, COD Network and CB Insights' competitor list showed up in this session's searches; the other rows come from background knowledge (2021 to 2025) and need checking.</p>
 <div class="tw"><table class="stack">
 <thead><tr><th>Platform</th><th>What it is</th><th>Markets</th><th>Your own stock?</th><th>Fit from Istanbul</th></tr></thead>
 <tbody>
-<tr><td>Zambeel</td><td>COD dropshipping plus fulfilment, weekly payouts after fees</td><td>UAE, Saudi Arabia, Kuwait, Qatar, Oman, Bahrain; also Iraq and Pakistan per its blog</td><td>No for its catalogue; optional</td><td>Best second option. Its 2026 blog says sellers anywhere can sell into Saudi Arabia without a Saudi licence (its own, biased claim).</td></tr>
+<tr><td>Zambeel</td><td>COD fulfilment and dropshipping for sellers with their own store or social pages, paid weekly after fees (its own blog)</td><td>UAE, Saudi Arabia, Kuwait, Qatar, Oman, Bahrain; also Iraq and Pakistan per its blog</td><td>Not required, per its blog</td><td>Unverified second option. Its 2026 blog says sellers anywhere can sell into Saudi Arabia without a Saudi licence. Whether it accepts sellers in Turkey, its ID rules, payouts to Turkey, fees and who pays for refused orders were not checked.</td></tr>
 <tr><td>COD Network</td><td>COD fulfilment for sellers who own stock</td><td>Middle East, Latin America</td><td>Yes</td><td>Later, for a proven product of your own</td></tr>
 <tr><td>Flextock, Khazenly</td><td>Egyptian warehousing and fulfilment (on CB Insights' list)</td><td>Egypt</td><td>Yes, plus a business</td><td>Not for you</td></tr>
 <tr><td>Markaz</td><td>Reseller app in Pakistan; a Shopify app for UAE dropshipping</td><td>Pakistan, UAE</td><td>No</td><td>Weak</td></tr>
@@ -452,13 +458,13 @@ Thank you.</p></div>
 
 <section class="band" id="other">
 <div class="wrap">
-<h2>Other ways to earn online from Istanbul: services pay first</h2>
-<p class="prose">PayPal and Stripe do not serve Turkey residents, which rules out many platforms; Payoneer plus a Turkish bank opens most of the rest. The same work-permit and tax rules apply to all of these. Incomes are rough estimates from background knowledge, not measured.</p>
+<h2>Other ways to earn online from Istanbul: services cost time, not ad money</h2>
+<p class="prose">PayPal and Stripe do not serve Turkey residents, which rules out many platforms; Payoneer plus a Turkish bank opens most of the rest. Check that each platform can pay you in Turkey before relying on it: several Arab freelance sites have leaned on PayPal. The same work-permit and tax rules apply to all of these. Incomes are rough estimates from background knowledge, not measured.</p>
 <div class="tw"><table class="stack">
 <thead><tr><th>Option</th><th>First income</th><th>Months 1 to 6</th><th>Money needed</th><th>Why it fits</th></tr></thead>
 <tbody>
 <tr><td>Services for COD sellers: ad management, creatives, store setup</td><td>2 to 6 weeks</td><td class="nw">$100-600 a month</td><td>$0</td><td>The same Taager sellers become your clients and pay upfront (Khamsat, Mostaql, Fiverr)</td></tr>
-<tr><td>Product videos (UGC) and Arabic voice-overs</td><td>2 to 6 weeks</td><td class="nw">$100-500 a month</td><td class="nw">$0-50</td><td>Fastest first dollars with only a phone</td></tr>
+<tr><td>Product videos (UGC) and Arabic voice-overs</td><td>2 to 6 weeks</td><td class="nw">$100-500 a month</td><td class="nw">$0-50</td><td>Fast first income with only a phone</td></tr>
 <tr><td>Sourcing agent for Arab boutiques in Laleli, Merter, Osmanbey</td><td>2 to 8 weeks</td><td class="nw">$200-1,000 a month</td><td class="nw">$0-200</td><td>Uses where you live; highest ceiling, but legally the most exposed</td></tr>
 <tr><td>Etsy digital products in Arabic and Islamic niches</td><td>1 to 3 months</td><td class="nw">$0-200 a month</td><td class="nw">$0-50</td><td>Card payments worldwide, low legal friction; time it for Ramadan 2027 (about 8 February)</td></tr>
 <tr><td>Pre-order personal shopper for Gulf, Iraqi and Libyan buyers</td><td>2 to 6 weeks</td><td class="nw">$100-800 a month</td><td class="nw">$0-200</td><td>Customers pay first; cargo firms ship</td></tr>
@@ -473,23 +479,26 @@ Thank you.</p></div>
 <h2>Sources, and what is still unverified</h2>
 <div class="cols2" style="margin-bottom:20px">
 <div class="panel hot"><h3>Not yet confirmed</h3><ul>
-<li>Whether identity verification accepts your passport and a Turkish address.</li>
-<li>Payout currency, fees and minimum for Payoneer and international transfers.</li>
-<li>The real return fee per failed order in each market.</li>
+<li>Whether Taager pays out to Payoneer or a Turkish IBAN for someone living in Turkey, in which currency, and with what fees and minimum.</li>
+<li>Whether the ID check accepts your passport and a Turkish address.</li>
+<li>The real return fee per failed order in each market, and whether Taager withholds tax.</li>
+<li>Whether Taager or you count as the legal seller.</li>
+<li>Whether your own ads into Saudi Arabia, the UAE or Kuwait need Mawthooq, the UAE permit or Kuwait's licence, and whether the UAE permit reaches someone who never enters the UAE.</li>
+<li>When Kuwait's 2026 law takes effect, and whether Iraq's licence is enforced in late 2026.</li>
+<li>Whether online work from Istanbul for a foreign platform counts as work in Turkey (lawyers disagree).</li>
 <li>Launch status of Oman and Kuwait, and how Iraqi dinar balances are converted.</li>
-<li>Whether Taager is the legal seller, and whether it withholds tax.</li>
 <li>Costs per lead and delivery rates (planning guesses until you test).</li>
 <li>Seller reviews, app ratings and complaint history (not collected).</li>
 <li>Most competitor and other-option details, and new-advertiser credit eligibility for Turkey accounts.</li>
 </ul></div>
-<div class="panel"><h3>How this was researched</h3><p>Taager's live seller app was read directly: its code, pages, terms and wallet rules as of 10 December 2026. About 200 web searches covered laws, Turkish rules, payments, ad costs and company news. The search allowance ran out before competitors and other options could be checked live, so those sections rest mostly on background knowledge.</p></div>
+<div class="panel"><h3>How this was researched</h3><p>Taager's live seller app was read directly: its code, pages, terms and wallet rules as of 10 December 2026. About 200 web searches covered laws, Turkish rules, payments, ad costs and company news. The search allowance ran out before competitors and other options could be checked live, so those sections rest mostly on background knowledge. Three independent reviewers then checked every claim on this page against the gathered evidence, and their corrections are applied.</p></div>
 </div>
 <div class="src">
 <h3>Taager</h3><ul>
 <li><a href="https://taager.com/sa/info">Saudi info page</a>, <a href="https://taager.com/ae/info">UAE</a>, <a href="https://taager.com/iq/info">Iraq</a>, <a href="https://taager.com/om/info">Oman</a>, <a href="https://taager.com/kw/info">Kuwait</a>, <a href="https://taager.com/eg/info">Egypt</a></li>
 <li><a href="https://taager.com/sa/terms-conditions">Terms and conditions</a> (July 2024)</li>
 <li><a href="https://taager.com/morocco">Morocco seller page</a></li>
-<li><a href="https://autonomous.taager.com/ar">Copilot</a>, <a href="https://incubation.taager.com/">Incubation program</a></li>
+<li><a href="https://autonomous.taager.com/ar">Copilot</a>, <a href="https://incubation.taager.com/">Incubation Program</a></li>
 <li><a href="https://play.google.com/store/apps/details?id=com.taager.merchant">Android app</a></li>
 </ul>
 <h3>Company</h3><ul>
@@ -501,8 +510,8 @@ Thank you.</p></div>
 </ul>
 <h3>Laws in the buyer markets</h3><ul>
 <li><a href="https://tasbeeb.ensyte.sa/laws/public-administration/e-commerce">Saudi e-commerce law</a>, <a href="https://wiro.ae/articles/saudi-mawthooq-influencer-licence">Mawthooq licence</a>, <a href="https://saudipedia.com/%D9%86%D8%B8%D8%A7%D9%85-%D9%85%D9%83%D8%A7%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%AA%D8%B3%D8%AA%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9">Anti-Concealment Law</a></li>
-<li><a href="https://www.tamimi.com/law-update/technology-edition/articles/uae-introduces-mandatory-advertiser-permit-for-content-creators/">UAE advertiser permit (Al Tamimi)</a>, <a href="https://www.timeoutdubai.com/news/uae-media-council-influencer-permit-deadline">deadline (Time Out Dubai)</a>, <a href="https://www.thenationalnews.com/business/economy/2023/12/18/what-you-need-to-know-about-the-uaes-new-e-commerce-law">UAE e-commerce law</a></li>
-<li><a href="https://www.mondaq.com/contracts-and-commercial-law/1649696/iraqs-new-e-commerce-regulation">Iraq e-commerce regulation</a>, <a href="https://www.muscatdaily.com/2023/09/10/mociip-issues-regulation-for-e-commerce">Oman regulation</a></li>
+<li><a href="https://www.tamimi.com/law-update/technology-edition/articles/uae-introduces-mandatory-advertiser-permit-for-content-creators/">UAE advertiser permit (Al Tamimi)</a>, <a href="https://www.twobirds.com/en/insights/2025/united-arab-emirates/a-game-enhancer,-not-a-game-changer-key-takeaways-on-the-new-uae-media-law-penalties">UAE media law penalties (Bird &amp; Bird)</a>, <a href="https://www.timeoutdubai.com/news/uae-media-council-influencer-permit-deadline">deadline (Time Out Dubai)</a></li>
+<li><a href="https://www.thenationalnews.com/business/economy/2023/12/18/what-you-need-to-know-about-the-uaes-new-e-commerce-law">UAE e-commerce law</a>, <a href="https://www.mondaq.com/contracts-and-commercial-law/1649696/iraqs-new-e-commerce-regulation">Iraq e-commerce regulation</a>, <a href="https://www.muscatdaily.com/2023/09/10/mociip-issues-regulation-for-e-commerce">Oman regulation</a></li>
 <li><a href="https://www.hfw.com/insights/hfw-kuwait-law-update-april-2026/">Kuwait 2026 law (HFW)</a>, <a href="https://www.arabtimesonline.com/news/online-sellers-must-now-secure-a-license-in-kuwait">Arab Times</a></li>
 <li><a href="https://www.dailynewsegypt.com/2026/07/21/simplified-tax-regime-marks-major-step-in-supporting-small-businesses-entrepreneurs-eta-chief/">Egypt simplified tax regime</a>, <a href="https://taxnews.ey.com/news/2025-0577-egypt-introduces-tax-incentives-and-benefits-for-small-enterprises">EY on Law 6/2025</a></li>
 </ul>
@@ -527,17 +536,18 @@ Thank you.</p></div>
 <script>
 {
 const MK=[
-{n:'Saudi Arabia',c:'SAR',v:['v1','Start here'],g:[['y','Yes. Default market; Taager invites sellers from abroad.'],['y','Payoneer or international transfer.'],['p','Grey. The law covers foreign sellers; Mawthooq for paid promotion.'],['y','None found against sellers abroad.']],f:'19 to 28 SAR shipping, 7-day refund'},
-{n:'UAE',c:'AED',v:['v2','Good second'],g:[['y','Yes.'],['y','Payoneer or international transfer.'],['p','Grey. Licences for residents; advertiser permit since 2026.'],['y','None found against sellers abroad.']],f:'19 AED shipping, 24 to 48 h delivery'},
-{n:'Iraq',c:'IQD',v:['v2','Possible'],g:[['y','Yes.'],['p','Same routes; ask how dinars convert.'],['p','Grey. E-trader licence since 2025, foreigners included.'],['y','Weakest enforcement of the six.']],f:'7,000 IQD shipping, 3-day refund'},
-{n:'Oman',c:'OMR',v:['v2','Possible, small'],g:[['p','Live in the app; no launch news.'],['y','Payoneer or international transfer.'],['n','Licence needed; individuals must be Omani.'],['u','Unknown.']],f:'3 OMR shipping, 15-day returns'},
-{n:'Kuwait',c:'KWD',v:['v3','Wait'],g:[['p','Set up; shipping still "coming soon".'],['p','Same routes in the code, untested.'],['n','2026 law: licence for sellers and advertisers.'],['u','Too new to know.']],f:'No shipping fee published yet'},
-{n:'Egypt',c:'EGP',v:['v4','Egyptian accounts only'],g:[['y','Yes, the original market.'],['n','Egyptian wallets or bank only.'],['p','Grey. Online sellers must register for tax.'],['p','Rising, aimed at residents.']],f:'95 to 105 EGP shipping by area'}
+{n:'Saudi Arabia',c:'SAR',v:['v1','Start here'],g:[['y','Yes. Default market; its courses say you can sell into it from anywhere.'],['p','Wallet lists Payoneer and international transfer; payout to Turkey unconfirmed.'],['p','Grey. The law covers foreign sellers; your own ads may need Mawthooq, which non-GCC foreigners cannot hold.'],['y','None found (low confidence).']],f:'19 to 28 SAR shipping, 7-day refund'},
+{n:'UAE',c:'AED',v:['v2','Good second'],g:[['y','Yes.'],['p','Wallet lists Payoneer and international transfer; payout to Turkey unconfirmed.'],['p','Grey. Licences are for residents; the advertiser permit may cover your ads.'],['y','None found (low confidence).']],f:'19 AED shipping, 24 to 48 h delivery'},
+{n:'Iraq',c:'IQD',v:['v2','Possible'],g:[['y','Yes.'],['p','Same routes; ask how dinars convert and reach Turkey.'],['n','E-trader licence required on paper since 2025, foreigners included.'],['y','None found; rollout was slow as of early 2026.']],f:'7,000 IQD shipping, 3-day refund'},
+{n:'Oman',c:'OMR',v:['v3','Unclear, small'],g:[['p','Live in the app; no launch news.'],['p','Same routes; payout to Turkey unconfirmed.'],['n','Licence needed; individuals must be Omani.'],['u','Unknown.']],f:'3 OMR shipping; 15-day return for faulty items'},
+{n:'Kuwait',c:'KWD',v:['v3','Wait'],g:[['p','Set up; shipping still "coming soon".'],['p','Same routes in the code, untested.'],['n','2026 law: register or hold a licence to sell or advertise online.'],['u','Too new to know.']],f:'No shipping fee published yet'},
+{n:'Egypt',c:'EGP',v:['v4','Egyptian accounts only'],g:[['y','Yes, the original market.'],['n','Egyptian wallets or bank only.'],['n','Tax registration within 30 days; unclear for non-resident marketers.'],['p','Rising in 2026, aimed at residents.']],f:'95 to 105 EGP shipping by area'}
 ];
-const GN=['Sell from Istanbul','Profit reaches Turkey','Local law on paper','Action on sellers abroad'];
+const GN=['Taager lets you sell','Payout to Turkey','Local law','Cases against sellers abroad'];
+const ML={y:'Good for you',p:'Partly or unclear',u:'Unknown',n:'Against you'};
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const lab='<div class="col lab" aria-hidden="true"><p></p><p>Verdict</p>'+GN.map(x=>'<p>'+x+'</p>').join('')+'<p>For the buyer</p></div>';
-document.getElementById('board').innerHTML=lab+MK.map(m=>'<div class="col"><p class="ch"><b>'+esc(m.n)+'</b><span>'+m.c+'</span></p><p class="vd '+m.v[0]+'"><span>'+esc(m.v[1])+'</span></p>'+m.g.map((x,i)=>'<div class="g"><i class="mk '+x[0]+'" role="img" aria-label="'+({y:'Yes',p:'Partly',u:'Unknown',n:'No'}[x[0]])+'"></i><p><i>'+GN[i]+'</i>'+esc(x[1])+'</p></div>').join('')+'<p class="ft">'+esc(m.f)+'</p></div>').join('');
+document.getElementById('board').innerHTML=lab+MK.map(m=>'<div class="col"><p class="ch"><b>'+esc(m.n)+'</b><span>'+m.c+'</span></p><p class="vd '+m.v[0]+'"><span>'+esc(m.v[1])+'</span></p>'+m.g.map((x,i)=>'<div class="g"><i class="mk '+x[0]+'" role="img" aria-label="'+GN[i]+': '+ML[x[0]]+'"></i><p><i>'+GN[i]+'</i>'+esc(x[1])+'</p></div>').join('')+'<p class="ft">'+esc(m.f)+'</p></div>').join('');
 
 const $=id=>document.getElementById(id);
 const M={
@@ -553,7 +563,7 @@ const MINUS='−';
 const num=v=>{const x=parseFloat(String(v).replace(/,/g,''));return Number.isFinite(x)?x:0};
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
 const fm=(v,dp)=>new Intl.NumberFormat('en-US',{maximumFractionDigits:dp}).format(v);
-const sg=(v,dp)=>(v<0?MINUS:'+')+fm(Math.abs(v),dp);
+const sg=(v,dp)=>(v<0?MINUS:v>0?'+':'')+fm(Math.abs(v),dp);
 function load(k){const m=M[k]||M.sa;$('bud').value=m.b;$('cpl').value=m.cpl;$('pr').value=m.p;$('cf').value=m.c;$('dl').value=m.d;$('rt').value=m.r;$('fee').value=m.f}
 function save(){try{const o={mk:$('mk').value,vat:$('vat').checked};FLD.forEach(i=>{o[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function restore(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o||!M[o.mk])return false;$('mk').value=o.mk;FLD.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});$('vat').checked=!!o.vat;return true}catch(e){return false}}
@@ -567,7 +577,7 @@ const leads=L>0?B/L:0,conf=leads*c,del=conf*d,kept=del*(1-r),failed=conf*(1-d)+d
 const gross=kept*P,fees=failed*F,ad=B*vat,net=gross-fees-ad;
 const be=(c*d*(1-r)*P-c*(1-d+d*r)*F)/vat;
 const kd=d*(1-r);
-const maxAd=kd>0?P-F*(1-d+d*r)/kd:0;
+const maxAd=kd>0?(P-F*(1-d+d*r)/kd)/vat:0;
 const roi=ad>0?net/ad*100:0;
 const nt=sg(net,dp)+' '+cur;
 $('net').textContent=nt;$('sbnet').textContent=nt;
@@ -576,12 +586,14 @@ $('usd').textContent=m.usd?'About '+(net<0?MINUS:'+')+'$'+fm(Math.abs(net/m.usd)
 let v;
 if(L<=0||B<=0){v='Enter an ad budget and a cost per lead.'}
 else if(roi>=10){v='Profitable: you gain about '+fm(roi,0)+'% on what you spend on ads.'}
-else if(roi>=-5){v='Around break-even: one weak week of deliveries turns this into a loss.'}
+else if(roi>=0){v='Around break-even: one weak week of deliveries turns this into a loss.'}
+else if(roi>=-5){v='Around break-even, but already a small loss: you need better deliveries or cheaper leads.'}
 else{v='Losing money: about '+fm(Math.abs(roi),0)+'% of your ad spend is gone.'}
 $('verdict').textContent=v;
 const rows=[['Leads',leads],['Confirmed',conf],['Delivered',del],['Kept',kept]];
 $('fun').innerHTML=rows.map(x=>'<div class="fr"><span>'+x[0]+'</span><span class="bar"><i style="width:'+(leads>0?x[1]/leads*100:0).toFixed(1)+'%"></i></span><span class="n">'+fm(x[1],0)+'</span></div>').join('');
-const kv=[['Profit from kept orders',fm(gross,dp)+' '+cur],['Return fees on failed shipments',(fees>0?MINUS:'')+fm(fees,dp)+' '+cur],['Ad spend'+(vat>1?' with VAT':''),(ad>0?MINUS:'')+fm(ad,dp)+' '+cur],['Break-even cost per lead, before VAT',fm(Math.max(0,be),Math.min(2,dp+1))+' '+cur],['Most you can pay in ads per kept order',fm(Math.max(0,maxAd),dp)+' '+cur]];
+const tax=vat>1?', before VAT':'';
+const kv=[['Profit from kept orders',fm(gross,dp)+' '+cur],['Return fees on failed shipments',(fees>0?MINUS:'')+fm(fees,dp)+' '+cur],['Ad spend'+(vat>1?' with VAT':''),(ad>0?MINUS:'')+fm(ad,dp)+' '+cur],['Break-even cost per lead'+tax,fm(Math.max(0,be),Math.min(2,dp+1))+' '+cur],['Most you can pay in ads per kept order'+tax,fm(Math.max(0,maxAd),dp)+' '+cur]];
 $('kv').innerHTML=kv.map(x=>'<span>'+x[0]+'</span><span>'+x[1]+'</span>').join('');
 save();
 }
